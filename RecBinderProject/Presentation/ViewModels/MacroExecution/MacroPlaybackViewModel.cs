@@ -2,6 +2,7 @@
 
 using RecBinderProject.ApplicationLayer.MacroExecution.Abstractions;
 using RecBinderProject.ApplicationLayer.MacroExecution.Common;
+
 using RecBinderProject.Domain;
 
 using RecBinderProject.Presentation.Services.Dialog;

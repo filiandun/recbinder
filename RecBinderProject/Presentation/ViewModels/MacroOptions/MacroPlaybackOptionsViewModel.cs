@@ -87,7 +87,8 @@ namespace RecBinderProject.Presentation.ViewModels.MacroOptions
             }
         }
 
-        // TODO валидация для полей
+        public bool SpeedModified => Math.Abs(this.Speed - MacroPlaybackOptions.DEFAULT_SPEED) > 1e-6;
+
         public double Speed
         {
             get => this._options.Speed;
@@ -97,6 +98,7 @@ namespace RecBinderProject.Presentation.ViewModels.MacroOptions
 
                 this._options.Speed = value;
                 this.OnPropertyChanged();
+                this.OnPropertyChanged(nameof(this.SpeedModified));
             }
         }
 
