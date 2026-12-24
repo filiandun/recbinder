@@ -5,8 +5,8 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:RecBinderProject.Presentation.Views"
              
-      xmlns:appsettings="clr-namespace:RecBinderProject.Presentation.ViewModels.AppSettings"       
-      d:DataContext="{d:DesignInstance Type=appsettings:AppSettingsViewModel}"
+      xmlns:appsettings="clr-namespace:RecBinderProject.Presentation.ViewModels.AppSettings" xmlns:controls="clr-namespace:RecBinderProject.Presentation.Controls"
+             d:DataContext="{d:DesignInstance Type=appsettings:AppSettingsViewModel}"
              
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800">
@@ -33,78 +33,32 @@
                     <RowDefinition Height="auto"/>
                     <RowDefinition Height="auto"/>
                 </Grid.RowDefinitions>
-                
+
                 <!-- LANGUAGE -->
-                <Border Grid.Row="0" Margin="0, 0, 0, 10" Padding="15" Background="{DynamicResource CardBackgroundFillColorSecondaryBrush}" CornerRadius="{StaticResource ControlCornerRadius}"> 
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
+                <controls:SettingsCard Grid.Row="0" Icon="&#xF2B7;" Title="{Binding LocalizatonViewModel.AppSettings[LanguageLabel]}">
+                    <ComboBox ItemsSource="{Binding GeneralAppSettingsSectionViewModel.AvailableAppLanguages}" SelectedItem="{Binding GeneralAppSettingsSectionViewModel.AppLanguage, Mode=TwoWay}"/>
+                </controls:SettingsCard>
 
-                        <StackPanel Grid.Column="0" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
-                            <TextBlock Text="&#xF2B7;" Margin="0, 0, 10, 0" FontFamily="{StaticResource SymbolThemeFontFamily}" Style="{StaticResource BodyStrongTextBlockStyle}" VerticalAlignment="Center"/>
-                            <TextBlock Text="{Binding LocalizatonViewModel.AppSettings[LanguageLabel]}" Style="{StaticResource BodyTextBlockStyle}" VerticalAlignment="Center"/>
-                        </StackPanel>
-
-                        <ComboBox Grid.Column="1" ItemsSource="{Binding GeneralAppSettingsSectionViewModel.AvailableAppLanguages}" SelectedItem="{Binding GeneralAppSettingsSectionViewModel.AppLanguage, Mode=TwoWay}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
-                    </Grid>
-                </Border>
-        
                 <!-- THEME -->
-                <Border Grid.Row="1" Margin="0, 0, 0, 10" Padding="15" Background="{DynamicResource CardBackgroundFillColorSecondaryBrush}" CornerRadius="{StaticResource ControlCornerRadius}">
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
-
-                        <StackPanel Grid.Column="0" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
-                            <TextBlock Text="&#xE793;" Margin="0, 0, 10, 0" FontFamily="{StaticResource SymbolThemeFontFamily}" Style="{StaticResource BodyStrongTextBlockStyle}" VerticalAlignment="Center"/>
-                            <TextBlock Text="{Binding LocalizatonViewModel.AppSettings[ThemeLabel]}" Style="{StaticResource BodyTextBlockStyle}" VerticalAlignment="Center"/>
-                        </StackPanel>
-
-                        <ComboBox Grid.Column="1" ItemsSource="{Binding GeneralAppSettingsSectionViewModel.AvailableAppThemes}" SelectedItem="{Binding GeneralAppSettingsSectionViewModel.AppTheme, Mode=TwoWay}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
-                    </Grid>
-                </Border>
+                <controls:SettingsCard Grid.Row="1" Icon="&#xE793;" Title="{Binding LocalizatonViewModel.AppSettings[ThemeLabel]}">
+                    <ComboBox ItemsSource="{Binding GeneralAppSettingsSectionViewModel.AvailableAppThemes}" SelectedItem="{Binding GeneralAppSettingsSectionViewModel.AppTheme, Mode=TwoWay}"/>
+                </controls:SettingsCard>
 
                 <!-- SAVE DIRECTORY -->
-                <Border Grid.Row="2" Margin="0, 0, 0, 10" Padding="15" Background="{DynamicResource CardBackgroundFillColorSecondaryBrush}" CornerRadius="{StaticResource ControlCornerRadius}">
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
-
-                        <StackPanel Grid.Column="0" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
-                            <TextBlock Text="&#xF89A;" Margin="0, 0, 10, 0" FontFamily="{StaticResource SymbolThemeFontFamily}" Style="{StaticResource BodyStrongTextBlockStyle}" VerticalAlignment="Center"/>
-                            <TextBlock Text="{Binding LocalizatonViewModel.AppSettings[SaveDirectoryLabel]}" Style="{StaticResource BodyTextBlockStyle}" VerticalAlignment="Center"/>
-                        </StackPanel>
-
-                        <TextBox Grid.Column="1" Margin="0, 0, 10, 0" Text="{Binding GeneralAppSettingsSectionViewModel.SaveDirectory}" MaxWidth="500" HorizontalAlignment="Right" VerticalAlignment="Center"/>
-                        <Button Grid.Column="2" Command="{Binding GeneralAppSettingsSectionViewModel.BrowseSaveDirectoryCommand}" Content="&#xE838;" FontFamily="{StaticResource SymbolThemeFontFamily}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
-                    </Grid>
-                </Border>
+                <controls:SettingsCard Grid.Row="2" Icon="&#xF89A;" Title="{Binding LocalizatonViewModel.AppSettings[SaveDirectoryLabel]}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBox Margin="0,0,10,0" MaxWidth="500" Text="{Binding GeneralAppSettingsSectionViewModel.SaveDirectory}" VerticalAlignment="Center"/>
+                        <Button Command="{Binding GeneralAppSettingsSectionViewModel.BrowseSaveDirectoryCommand}" Content="&#xE838;" FontFamily="{StaticResource SymbolThemeFontFamily}"/>
+                    </StackPanel>
+                </controls:SettingsCard>
 
                 <!-- SCREEN RESOLUTION -->
-                <Border Grid.Row="3" Margin="0, 0, 0, 10" Padding="15" Background="{DynamicResource CardBackgroundFillColorSecondaryBrush}" CornerRadius="{StaticResource ControlCornerRadius}">
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
-
-                        <StackPanel Grid.Column="0" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
-                            <TextBlock Text="&#xE799;" Margin="0, 0, 10, 0" FontFamily="{StaticResource SymbolThemeFontFamily}" Style="{StaticResource BodyStrongTextBlockStyle}" VerticalAlignment="Center"/>
-                            <TextBlock Text="{Binding LocalizatonViewModel.AppSettings[ScreenResolutionLabel]}" Style="{StaticResource BodyTextBlockStyle}" VerticalAlignment="Center"/>
-                        </StackPanel>
-
-                        <TextBox Grid.Column="1" Margin="0, 0, 10, 0" Text="{Binding GeneralAppSettingsSectionViewModel.MonitorWidth}"  HorizontalAlignment="Right" VerticalAlignment="Center"/>
-                        <TextBox Grid.Column="2" Text="{Binding GeneralAppSettingsSectionViewModel.MonitorHeight}"  HorizontalAlignment="Right" VerticalAlignment="Center"/>
-                    </Grid>
-                </Border>
+                <controls:SettingsCard Grid.Row="3" Icon="&#xE799;" Title="{Binding LocalizatonViewModel.AppSettings[ScreenResolutionLabel]}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBox Margin="0,0,10,0" Text="{Binding GeneralAppSettingsSectionViewModel.MonitorWidth}"/>
+                        <TextBox Text="{Binding GeneralAppSettingsSectionViewModel.MonitorHeight}"/>
+                    </StackPanel>
+                </controls:SettingsCard>
             </Grid>
         </ScrollViewer>
 
