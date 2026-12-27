@@ -3,7 +3,6 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:local="clr-namespace:RecBinderProject.Presentation.Views.MacroLibrary" 
              
              xmlns:vm="clr-namespace:RecBinderProject.Presentation.ViewModels.MacroExecution" 
              d:DataContext="{d:DesignInstance Type=vm:MacroPlaybackViewModel}"
@@ -11,9 +10,11 @@
              mc:Ignorable="d" 
              d:DesignHeight="50" d:DesignWidth="800">
 
+    
     <UserControl.Style>
         <Style TargetType="UserControl">
             <Setter Property="IsEnabled" Value="True"/>
+            
             <Style.Triggers>
                 <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=DataContext}" Value="{x:Null}">
                     <Setter Property="IsEnabled" Value="False"/>
@@ -21,6 +22,34 @@
             </Style.Triggers>
         </Style>
     </UserControl.Style>
+
+    <UserControl.Resources>
+        <Style x:Key="SpeedOptionToggleButtonStyle" TargetType="ToggleButton" BasedOn="{StaticResource OptionButtonStyle}">
+            <Style.Triggers>
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding OptionsViewModel.SpeedModified}" Value="True"/>
+                        <Condition Binding="{Binding IsChecked, RelativeSource={RelativeSource Self}}" Value="False"/>
+                    </MultiDataTrigger.Conditions>
+                    
+                    <Setter Property="Background" Value="{DynamicResource AccentFillColorDefaultBrush}"/>
+                </MultiDataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="LoopOptionToggleButtonStyle" TargetType="ToggleButton" BasedOn="{StaticResource OptionButtonStyle}">
+            <Style.Triggers>
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding OptionsViewModel.LoopEnabled}" Value="True"/>
+                        <Condition Binding="{Binding IsChecked, RelativeSource={RelativeSource Self}}" Value="False"/>
+                    </MultiDataTrigger.Conditions>
+
+                    <Setter Property="Background" Value="{DynamicResource AccentFillColorDefaultBrush}"/>
+                </MultiDataTrigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
 
 
     <Grid Height="60">
@@ -38,10 +67,10 @@
                 </Grid.RowDefinitions>
 
                 <!-- CONTROL BUTTONS -->
-                <UniformGrid Grid.Column="0" Grid.Row="0" Rows="1" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="1, 0">
-                    <Button Command="{Binding StartCommand}" Content="&#xE768;" Margin="0, 0, 10, 0" Height="25" FontSize="12" HorizontalAlignment="Stretch" VerticalAlignment="Center" FontFamily="{StaticResource SymbolThemeFontFamily}" Foreground="{DynamicResource SystemFillColorSuccessBrush}"/>
-                    <Button Command="{Binding StopCommand}" Content="&#xE71A;" Margin="0, 0, 10, 0" Height="25" FontSize="12" HorizontalAlignment="Stretch" VerticalAlignment="Center" FontFamily="{StaticResource SymbolThemeFontFamily}" Foreground="{DynamicResource SystemFillColorCriticalBrush}"/>
-                    <Button Command="{Binding PauseCommand}" Content="&#xE769;" Margin="0, 0, 0, 0" Height="25" FontSize="12" HorizontalAlignment="Stretch" VerticalAlignment="Center" FontFamily="{StaticResource SymbolThemeFontFamily}" Foreground="{DynamicResource SystemFillColorCautionBrush}"/>
+                <UniformGrid Grid.Column="0" Grid.Row="0" Rows="1" VerticalAlignment="Center" HorizontalAlignment="Left">
+                    <Button Command="{Binding StartCommand}" Content="&#xE768;" Style="{StaticResource ControlButtonStyle}" Foreground="{DynamicResource SystemFillColorSuccessBrush}"/>
+                    <Button Command="{Binding StopCommand}" Content="&#xE71A;" Style="{StaticResource ControlButtonStyle}" Foreground="{DynamicResource SystemFillColorCriticalBrush}"/>
+                    <Button Command="{Binding PauseCommand}" Content="&#xE769;" Style="{StaticResource ControlButtonStyle}" Foreground="{DynamicResource SystemFillColorCautionBrush}"/>
                 </UniformGrid>
 
                 <!-- STATUS TEXT -->
@@ -53,106 +82,65 @@
                 </Border>
 
                 <!-- OPTIONS BUTTONS -->
-                <StackPanel Grid.Column="2" Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Right">
+                <UniformGrid Grid.Column="2" Grid.Row="0" Rows="1" VerticalAlignment="Center" HorizontalAlignment="Right" >
                     <!-- SPEED CONTROL -->
-                    <StackPanel>
-                        <ToggleButton x:Name="SpeedButton" 
-                                      
-                                      Content="&#xEC48;" 
-                                      Margin="5" 
-                                      
-                                      HorizontalAlignment="Stretch" 
-                                      VerticalAlignment="Stretch" 
-                                      
-                                      Style="{StaticResource SpeedOptionToggleButtonStyle}" 
-                                      FontFamily="{StaticResource SymbolThemeFontFamily}"
-                                      
-                                      Checked="SpeedButton_Checked"
-                                      Unchecked="SpeedButton_Unchecked"/>
+                    <ToggleButton x:Name="SpeedButton" Content="&#xEC48;" Style="{StaticResource SpeedOptionToggleButtonStyle}" Checked="SpeedButton_Checked" Unchecked="SpeedButton_Unchecked"/>
 
-                        <Popup x:Name="SpeedPopup" Margin="10" PlacementTarget="{Binding ElementName=SpeedButton}" Placement="Top" StaysOpen="False" AllowsTransparency="True" VerticalOffset="-2" Closed="SpeedPopup_Closed">
-                            <Grid Margin="16,8,16,20">
-                                <Border Width="200" Padding="10" Background="{DynamicResource SolidBackgroundFillColorQuarternaryBrush}" CornerRadius="{StaticResource ControlCornerRadius}" BorderThickness="1" BorderBrush="{DynamicResource SurfaceStrokeColorFlyoutBrush}">
-                                    <StackPanel>
-                                        <TextBlock Text="Speed option" Padding="0, 0, 0, 5" FontSize="12"/>
-                                        <Slider Margin="5" Minimum="0.5" Maximum="2" Value="{Binding OptionsViewModel.Speed, Mode=TwoWay}" IsSnapToTickEnabled="True" Ticks="0.5, 0.75, 1.00, 1.25, 1.50, 1.75, 2.00" TickPlacement="BottomRight"/>
-                                        <TextBlock Text="{Binding OptionsViewModel.Speed}" HorizontalAlignment="Center"/>
-                                    </StackPanel>
-
-                                    <Border.Effect>
-                                        <DropShadowEffect BlurRadius="16"
-                                                          ShadowDepth="4"
-                                                          Direction="270"
-                                                          Color="Black"
-                                                          Opacity="0.25" />
-                                    </Border.Effect>
-                                </Border>
-                            </Grid>
-                        </Popup>
-                    </StackPanel>
-
-                    <!-- LOOP CONTROL -->
-                    <StackPanel>
-                        <ToggleButton x:Name="LoopButton" 
-                                      
-                                      Content="&#xE8EE;" 
-                                      Margin="5, 5, 0, 5" 
-                                      
-                                      HorizontalAlignment="Stretch" 
-                                      VerticalAlignment="Stretch" 
-                                      
-                                      Style="{StaticResource LoopOptionToggleButtonStyle}" 
-                                      FontFamily="{StaticResource SymbolThemeFontFamily}" 
-                                      
-                                      Checked="LoopButton_Checked" 
-                                      Unchecked="LoopButton_Unchecked"/>
-
-                        <Popup x:Name="LoopPopup" Margin="10" PlacementTarget="{Binding ElementName=LoopButton}" Placement="Top" StaysOpen="False" AllowsTransparency="True" VerticalOffset="-2" Closed="LoopPopup_Closed">
-                            <Border Width="200" Padding="10" Background="{DynamicResource SolidBackgroundFillColorQuarternaryBrush}" CornerRadius="{StaticResource ControlCornerRadius}">
-
+                    <Popup x:Name="SpeedPopup" PlacementTarget="{Binding ElementName=SpeedButton}" Style="{StaticResource PopupStyle}" Closed="SpeedPopup_Closed">
+                        <Grid Margin="16,8,16,20">
+                            <Border Width="200" Style="{StaticResource PopupBorderStyle}">
                                 <StackPanel>
-                                    <TextBlock Text="Loop option" Padding="0, 0, 0, 5" FontSize="12"/>
+                                    <TextBlock Text="Speed option" Padding="0,0,0,5" Style="{StaticResource BodyStrongTextBlockStyle}"/>
 
-                                    <CheckBox Content="Loop enabled" IsChecked="{Binding OptionsViewModel.LoopEnabled, Mode=TwoWay}"/>
+                                    <Slider Margin="5" Minimum="0.5" Maximum="2" Value="{Binding OptionsViewModel.Speed, Mode=TwoWay}" IsSnapToTickEnabled="True" Ticks="0.5, 0.75, 1.00, 1.25, 1.50, 1.75, 2.00" TickPlacement="BottomRight"/>
 
-                                    <StackPanel IsEnabled="{Binding OptionsViewModel.LoopEnabled}">
-                                        <Border Grid.Row="0" Margin="0, 0, 0, 10" Padding="10, 5" Background="{DynamicResource CardBackgroundFillColorSecondaryBrush}" CornerRadius="{StaticResource ControlCornerRadius}">
-                                            <Grid>
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="*"/>
-                                                    <ColumnDefinition Width="Auto"/>
-                                                </Grid.ColumnDefinitions>
-
-                                                <StackPanel Grid.Column="0" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
-                                                    <TextBlock Text="&#xE8ED;" Margin="0, 0, 10, 0" FontFamily="{StaticResource SymbolThemeFontFamily}" Style="{StaticResource BodyStrongTextBlockStyle}" VerticalAlignment="Center"/>
-                                                    <TextBlock Text="Count" Style="{StaticResource BodyTextBlockStyle}" VerticalAlignment="Center"/>
-                                                </StackPanel>
-
-                                                <TextBox Grid.Column="1" Text="{Binding OptionsViewModel.LoopCount, UpdateSourceTrigger=PropertyChanged, ValidatesOnNotifyDataErrors=True}"/>
-                                            </Grid>
-                                        </Border>
-
-                                        <Border Grid.Row="0" Margin="0, 0, 0, 10" Padding="10, 5" Background="{DynamicResource CardBackgroundFillColorSecondaryBrush}" CornerRadius="{StaticResource ControlCornerRadius}">
-                                            <Grid>
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="*"/>
-                                                    <ColumnDefinition Width="Auto"/>
-                                                </Grid.ColumnDefinitions>
-
-                                                <StackPanel Grid.Column="0" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
-                                                    <TextBlock Text="&#xE823;" Margin="0, 0, 10, 0" FontFamily="{StaticResource SymbolThemeFontFamily}" Style="{StaticResource BodyStrongTextBlockStyle}" VerticalAlignment="Center"/>
-                                                    <TextBlock Text="Delay (ms)" Style="{StaticResource BodyTextBlockStyle}" VerticalAlignment="Center"/>
-                                                </StackPanel>
-
-                                                <TextBox Grid.Column="1" Text="{Binding OptionsViewModel.LoopDelayMs, UpdateSourceTrigger=PropertyChanged, ValidatesOnNotifyDataErrors=True}"/>
-                                            </Grid>
-                                        </Border>
-                                    </StackPanel>
+                                    <TextBlock Text="{Binding OptionsViewModel.Speed}" HorizontalAlignment="Center"/>
                                 </StackPanel>
                             </Border>
-                        </Popup>
-                    </StackPanel>
-                </StackPanel>
+                        </Grid>
+                    </Popup>
+
+                    <!-- LOOP CONTROL -->
+                    <ToggleButton x:Name="LoopButton" Content="&#xE8EE;" Style="{StaticResource LoopOptionToggleButtonStyle}" Checked="LoopButton_Checked" Unchecked="LoopButton_Unchecked"/>
+                    
+                    <Popup x:Name="LoopPopup" PlacementTarget="{Binding ElementName=LoopButton}" Style="{StaticResource PopupStyle}" Closed="LoopPopup_Closed">
+                        <Grid Margin="16,8,16,20">
+                            <Border Width="250" Style="{StaticResource PopupBorderStyle}">
+                                <StackPanel>
+                                    <CheckBox Content="Enable loop" Margin="0,0,0,5" IsChecked="{Binding OptionsViewModel.LoopEnabled, Mode=TwoWay}" FontWeight="SemiBold"/>
+
+                                    <Grid IsEnabled="{Binding OptionsViewModel.LoopEnabled}">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="5"/>
+                                            <ColumnDefinition Width="*" MaxWidth="100"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="5"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+
+                                        <StackPanel Grid.Column="0" Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Stretch" VerticalAlignment="Center">
+                                            <Label Content="&#xE8ED;" Margin="0,0,10,0" FontFamily="{StaticResource SymbolThemeFontFamily}" Style="{StaticResource TitleStrongLabelStyle}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                            <Label Content="Count" Style="{StaticResource BodyStrongLabelStyle}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </StackPanel>
+
+                                        <TextBox Grid.Column="2" Grid.Row="0" Text="{Binding OptionsViewModel.LoopCount, UpdateSourceTrigger=PropertyChanged, ValidatesOnNotifyDataErrors=True}" />
+
+                                        <StackPanel Grid.Column="0" Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Stretch" VerticalAlignment="Center">
+                                            <Label Content="&#xE823;" Margin="0,0,10,0" FontFamily="{StaticResource SymbolThemeFontFamily}" Style="{StaticResource TitleStrongLabelStyle}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                            <Label Content="Delay (ms)" Style="{StaticResource BodyStrongLabelStyle}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </StackPanel>
+
+                                        <TextBox Grid.Column="2" Grid.Row="2" Text="{Binding OptionsViewModel.LoopDelayMs, UpdateSourceTrigger=PropertyChanged, ValidatesOnNotifyDataErrors=True}" />
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </Popup>
+                </UniformGrid>
             </Grid>
         </Border>
     </Grid>
